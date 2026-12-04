@@ -5,7 +5,7 @@
 (() => {
   'use strict';
   const A = () => CA.app;
-  const ui = { q: '', cat: '', stage: '' };
+  const ui = { q: '', cat: '', stage: '', plan: '' };
 
   const CATEGORY = {
     registration: 'Registration', gst: 'GST', income_tax: 'Income tax', tds: 'TDS', roc: 'ROC and MCA',
@@ -14,6 +14,13 @@
   };
   const FREQUENCY = { one_time: 'One time', event: 'On event', weekly: 'Weekly', monthly: 'Monthly', quarterly: 'Quarterly', annual: 'Yearly' };
   const AUTOMATION = { full_prep: 'Fully prepared', partial: 'Partly prepared' };
+  // How the firm delivers it (catalogue "delivery"; absent = not decided yet).
+  const DELIVERY = {
+    build: { label: 'Build', cls: 'tag tag-accent' },
+    coordinate: { label: 'Coordinate', cls: 'tag tag-accent-2' },
+    by_hand: { label: 'By hand', cls: 'tag tag-outline' },
+    skip: { label: 'Skip', cls: 'tag tag-neutral' },
+  };
 
   // Order matters: the first match wins.
   const STAGES = [
@@ -34,7 +41,8 @@
     return services().filter(s =>
       (!q || s.name.toLowerCase().includes(q) || s.id.includes(q)) &&
       (!ui.cat || s.category === ui.cat) &&
-      (!ui.stage || stageOf(s).id === ui.stage));
+      (!ui.stage || stageOf(s).id === ui.stage) &&
+      (!ui.plan || (s.delivery || 'none') === ui.plan));
   }
 
   function render() {
@@ -54,11 +62,13 @@
     const body = list.map(s => {
       const st = stageOf(s);
       const auto = s.automation ? AUTOMATION[s.automation.level] || s.automation.level : '';
+      const dv = DELIVERY[s.delivery];
       return `
         <tr>
           <td class="c-first"><div class="client-name">${esc(s.name)}</div><div class="text-muted sub-12">${esc(s.id)}</div></td>
           <td>${esc(CATEGORY[s.category] || s.category)}</td>
           <td>${esc(FREQUENCY[s.frequency] || s.frequency)}</td>
+          <td>${dv ? `<span class="${dv.cls}">${esc(dv.label)}</span>` : '<span class="text-muted sub-12">Not decided</span>'}</td>
           <td><span class="${st.cls}">${esc(st.label)}</span></td>
           <td>${s.ca_only ? '<span class="tag tag-outline">CA only</span>' : esc(auto)}</td>
           <td class="text-muted sub-12">${esc(s.portal || '—')}</td>
@@ -78,11 +88,13 @@
         <select class="input" id="s-cat" style="width:170px"><option value="">All areas</option>${cats.map(c => `<option value="${c}" ${sel(c, ui.cat)}>${esc(CATEGORY[c])}</option>`).join('')}</select>
         <span class="text-muted lbl">Stage</span>
         <select class="input" id="s-stage" style="width:210px"><option value="">All stages</option>${STAGES.map(st => `<option value="${st.id}" ${sel(st.id, ui.stage)}>${esc(st.label)}</option>`).join('')}</select>
+        <span class="text-muted lbl">Plan</span>
+        <select class="input" id="s-plan" style="width:170px"><option value="">All plans</option>${Object.entries(DELIVERY).map(([k, d]) => `<option value="${k}" ${sel(k, ui.plan)}>${esc(d.label)}</option>`).join('')}<option value="none" ${sel('none', ui.plan)}>Not decided</option></select>
       </div>
       <div class="table-scroll">
         <table class="table">
-          <thead><tr><th>Service</th><th>Area</th><th>How often</th><th>Stage</th><th>Automation</th><th>Portal</th></tr></thead>
-          <tbody>${body || `<tr><td colspan="6" class="text-muted empty">No services match these filters.</td></tr>`}</tbody>
+          <thead><tr><th>Service</th><th>Area</th><th>How often</th><th>Plan</th><th>Stage</th><th>Automation</th><th>Portal</th></tr></thead>
+          <tbody>${body || `<tr><td colspan="7" class="text-muted empty">No services match these filters.</td></tr>`}</tbody>
         </table>
       </div>
       <div class="text-muted table-foot">
@@ -100,6 +112,7 @@
     view.addEventListener('change', e => {
       if (e.target.id === 's-cat') ui.cat = e.target.value;
       else if (e.target.id === 's-stage') ui.stage = e.target.value;
+      else if (e.target.id === 's-plan') ui.plan = e.target.value;
       else return;
       A().render();
     });
