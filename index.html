@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mehta &amp; Associates · Practice dashboard</title>
+<link rel="stylesheet" href="css/classical.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="nav app-nav">
+    <button class="help-btn" id="help-btn" type="button" aria-label="Help: how this works" aria-expanded="false" aria-controls="help" title="How this works">i</button>
+    <span class="nav-brand"><span id="firm-name"></span> <span class="text-muted nav-tagline" id="firm-tagline"></span></span>
+    <a href="#/today" data-route="today">Today</a>
+    <a href="#/clients" data-route="clients">Clients</a>
+    <a href="#/board" data-route="board">Work board</a>
+    <a href="#/gst" data-route="gst">GST</a>
+    <a href="#/services" data-route="services">Services</a>
+    <span class="avatar" id="avatar" title="Signed in"></span>
+  </nav>
+  <main id="view" class="page"></main>
+  <footer class="app-foot text-muted">Data is saved in this browser. <a href="#/rules">Rules and sources</a> · <button class="link-btn" data-act="reset">Reset sample data</button></footer>
+</div>
+<div id="modal"></div>
+<div id="help" class="help" hidden></div>
+<script src="js/data.js"></script>
+<script src="js/catalogue-data.js"></script>
+<script src="js/help-data.js"></script>
+<script src="js/gst-data.js"></script>
+<script src="js/rules-data.js"></script>
+<script src="js/fees-data.js"></script>
+<script src="js/season.js"></script>
+<script src="js/app.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/gst.js"></script>
+<script src="js/billing.js"></script>
+<script src="js/services.js"></script>
+<script src="js/help.js"></script>
+</body>
+</html>
