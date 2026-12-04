@@ -3,7 +3,7 @@
    GST / TDS / ROC / income-tax deadlines — verify before relying on them. */
 window.CA = window.CA || {};
 
-CA.FIRM = { name: 'Mehta & Associates', tagline: 'Chartered Accountants', user: { first: 'Vikram', initials: 'VM' } };
+CA.FIRM = { name: 'SGR & Associates', tagline: 'Chartered Accountants', user: { first: 'Ganesh', initials: 'G' } };
 
 /* Who provides the toolkit. Shown on the public demo where a service would run,
    so visitors know whom to ask for the firm edition. contact: a web page or a
@@ -11,7 +11,7 @@ CA.FIRM = { name: 'Mehta & Associates', tagline: 'Chartered Accountants', user: 
 CA.PROVIDER = { name: 'the provider of this toolkit', contact: 'mailto:saiganeshreddym611@gmail.com' };
 
 CA.STAFF = [
-  { id: 'VM', name: 'Vikram M.', partner: true },
+  { id: 'G', name: 'Ganesh', partner: true },
   { id: 'RK', name: 'Rohit K.' },
   { id: 'SP', name: 'Sneha P.' },
   { id: 'AM', name: 'Arjun M.' },
