@@ -28,7 +28,8 @@ CA.CATALOGUE = {
    "connector_status": "none",
    "walkthrough_status": "none",
    "build_status": "none",
-   "delivery": "by_hand"
+   "delivery": "by_hand",
+   "old_order": 7
   },
   {
    "id": "it-itr-salaried",
@@ -53,7 +54,9 @@ CA.CATALOGUE = {
    "connector_status": "none",
    "walkthrough_status": "none",
    "build_status": "none",
-   "delivery": "build"
+   "delivery": "build",
+   "old_order": 10,
+   "build_rank": 8
   },
   {
    "id": "it-itr-capital-gains",
@@ -102,7 +105,9 @@ CA.CATALOGUE = {
    "connector_status": "none",
    "walkthrough_status": "none",
    "build_status": "none",
-   "delivery": "build"
+   "delivery": "build",
+   "old_order": 18,
+   "build_rank": 7
   },
   {
    "id": "it-itr-huf",
@@ -209,7 +214,9 @@ CA.CATALOGUE = {
    "connector_status": "none",
    "walkthrough_status": "none",
    "build_status": "none",
-   "delivery": "build"
+   "delivery": "build",
+   "old_order": 13,
+   "build_rank": 6
   },
   {
    "id": "it-tax-planning",
@@ -425,7 +432,12 @@ CA.CATALOGUE = {
    "connector_status": "none",
    "walkthrough_status": "in_progress",
    "build_status": "none",
-   "delivery": "coordinate"
+   "delivery": "coordinate",
+   "old_order": 2,
+   "partners": [
+    "Razorpay Rize (in its incorporation pack)",
+    "eMudhra (to verify)"
+   ]
   },
   {
    "id": "reg-pan-tan",
@@ -455,7 +467,8 @@ CA.CATALOGUE = {
    "connector_status": "none",
    "walkthrough_status": "none",
    "build_status": "none",
-   "delivery": "by_hand"
+   "delivery": "by_hand",
+   "old_order": 8
   },
   {
    "id": "reg-gst",
@@ -488,7 +501,12 @@ CA.CATALOGUE = {
    "connector_status": "none",
    "walkthrough_status": "planned",
    "build_status": "none",
-   "delivery": "coordinate"
+   "delivery": "coordinate",
+   "old_order": 3,
+   "partners": [
+    "ClearTax (to verify)",
+    "IndiaFilings (to verify)"
+   ]
   },
   {
    "id": "reg-udyam",
@@ -518,7 +536,8 @@ CA.CATALOGUE = {
    "connector_status": "none",
    "walkthrough_status": "none",
    "build_status": "none",
-   "delivery": "by_hand"
+   "delivery": "by_hand",
+   "old_order": 9
   },
   {
    "id": "reg-shops",
@@ -684,7 +703,8 @@ CA.CATALOGUE = {
    "connector_status": "none",
    "walkthrough_status": "none",
    "build_status": "none",
-   "delivery": "coordinate"
+   "delivery": "coordinate",
+   "old_order": 14
   },
   {
    "id": "reg-din",
@@ -711,7 +731,11 @@ CA.CATALOGUE = {
    "connector_status": "none",
    "walkthrough_status": "none",
    "build_status": "none",
-   "delivery": "coordinate"
+   "delivery": "coordinate",
+   "old_order": 16,
+   "partners": [
+    "Razorpay Rize (in its incorporation pack)"
+   ]
   },
   {
    "id": "reg-llp",
@@ -735,7 +759,11 @@ CA.CATALOGUE = {
    "connector_status": "none",
    "walkthrough_status": "none",
    "build_status": "none",
-   "delivery": "coordinate"
+   "delivery": "coordinate",
+   "old_order": 17,
+   "partners": [
+    "Razorpay Rize"
+   ]
   },
   {
    "id": "reg-company-spice",
@@ -760,7 +788,13 @@ CA.CATALOGUE = {
    "connector_status": "none",
    "walkthrough_status": "ready",
    "build_status": "none",
-   "delivery": "coordinate"
+   "delivery": "coordinate",
+   "old_order": 4,
+   "partners": [
+    "Razorpay Rize",
+    "IndiaFilings (to verify)",
+    "Vakilsearch (to verify)"
+   ]
   },
   {
    "id": "reg-trademark",
@@ -919,7 +953,9 @@ CA.CATALOGUE = {
    "connector_status": "built",
    "walkthrough_status": "not_needed",
    "build_status": "built",
-   "delivery": "build"
+   "delivery": "build",
+   "old_order": 1,
+   "build_rank": 1
   },
   {
    "id": "acc-mis-pack",
@@ -945,7 +981,9 @@ CA.CATALOGUE = {
    "connector_status": "planned",
    "walkthrough_status": "not_needed",
    "build_status": "none",
-   "delivery": "build"
+   "delivery": "build",
+   "old_order": 11,
+   "build_rank": 2
   },
   {
    "id": "pay-payroll",
@@ -973,7 +1011,12 @@ CA.CATALOGUE = {
    "connector_status": "none",
    "walkthrough_status": "not_needed",
    "build_status": "none",
-   "delivery": "skip"
+   "delivery": "skip",
+   "old_order": 15,
+   "partners": [
+    "RazorpayX Payroll",
+    "Zoho Payroll"
+   ]
   },
   {
    "id": "gst-returns",
@@ -1008,7 +1051,9 @@ CA.CATALOGUE = {
    "connector_status": "planned",
    "walkthrough_status": "planned",
    "build_status": "none",
-   "delivery": "build"
+   "delivery": "build",
+   "old_order": 5,
+   "build_rank": 5
   },
   {
    "id": "gst-qrmp-cmp08",
@@ -1065,7 +1110,11 @@ CA.CATALOGUE = {
    "connector_status": "none",
    "walkthrough_status": "none",
    "build_status": "none",
-   "delivery": "skip"
+   "delivery": "skip",
+   "old_order": 19,
+   "partners": [
+    "The client's billing software: Tally, Zoho Books, ClearTax"
+   ]
   },
   {
    "id": "gst-annual-9-9c",
@@ -1187,7 +1236,9 @@ CA.CATALOGUE = {
    "connector_status": "none",
    "walkthrough_status": "none",
    "build_status": "none",
-   "delivery": "build"
+   "delivery": "build",
+   "old_order": 12,
+   "build_rank": 4
   },
   {
    "id": "tds-returns",
@@ -1220,7 +1271,9 @@ CA.CATALOGUE = {
    "connector_status": "none",
    "walkthrough_status": "planned",
    "build_status": "none",
-   "delivery": "build"
+   "delivery": "build",
+   "old_order": 6,
+   "build_rank": 4
   },
   {
    "id": "tds-form16-16a",
@@ -1251,7 +1304,9 @@ CA.CATALOGUE = {
    "connector_status": "none",
    "walkthrough_status": "none",
    "build_status": "none",
-   "delivery": "build"
+   "delivery": "build",
+   "old_order": 20,
+   "build_rank": 4
   },
   {
    "id": "pay-pf-esi",
