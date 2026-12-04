@@ -26,10 +26,18 @@ CA.CATALOGUE = {
     ]
    },
    "connector_status": "none",
-   "walkthrough_status": "none",
+   "walkthrough_status": "ready",
    "build_status": "none",
    "delivery": "by_hand",
-   "old_order": 7
+   "old_order": 7,
+   "folder": "services/income_tax/it-pan-individual/",
+   "outputs": [
+    "Request and follow-up mails",
+    "Document check and exception list",
+    "Application data sheet",
+    "Despatch checklist (physical mode)",
+    "Acknowledgement, receipt and e-PAN record"
+   ]
   },
   {
    "id": "it-itr-salaried",
@@ -476,10 +484,18 @@ CA.CATALOGUE = {
     ]
    },
    "connector_status": "none",
-   "walkthrough_status": "none",
+   "walkthrough_status": "ready",
    "build_status": "none",
    "delivery": "by_hand",
-   "old_order": 8
+   "old_order": 8,
+   "folder": "services/registration/reg-pan-tan/",
+   "outputs": [
+    "Request and follow-up mails",
+    "Document check and exception list",
+    "Application data sheet",
+    "Despatch checklist (physical mode)",
+    "Acknowledgement, receipt and allotment record"
+   ]
   },
   {
    "id": "reg-gst",
@@ -510,13 +526,19 @@ CA.CATALOGUE = {
     ]
    },
    "connector_status": "none",
-   "walkthrough_status": "planned",
+   "walkthrough_status": "ready",
    "build_status": "none",
    "delivery": "coordinate",
    "old_order": 3,
    "partners": [
     "ClearTax (to verify)",
     "IndiaFilings (to verify)"
+   ],
+   "folder": "services/gst/reg-gst/",
+   "outputs": [
+    "GSTIN",
+    "Registration certificate (REG-06)",
+    "ARN and application copy"
    ]
   },
   {
@@ -1150,11 +1172,19 @@ CA.CATALOGUE = {
     ]
    },
    "connector_status": "planned",
-   "walkthrough_status": "planned",
+   "walkthrough_status": "ready",
    "build_status": "none",
    "delivery": "build",
    "old_order": 5,
-   "build_rank": 5
+   "build_rank": 5,
+   "folder": "services/gst/gst-returns/",
+   "outputs": [
+    "GSTR-1 or IFF upload file",
+    "GSTR-3B figure sheet",
+    "GSTR-2B reconciliation workbook",
+    "Exception list",
+    "ARNs and filed return copies"
+   ]
   },
   {
    "id": "gst-qrmp-cmp08",
@@ -1370,11 +1400,20 @@ CA.CATALOGUE = {
     ]
    },
    "connector_status": "none",
-   "walkthrough_status": "planned",
+   "walkthrough_status": "ready",
    "build_status": "none",
    "delivery": "build",
    "old_order": 6,
-   "build_rank": 4
+   "build_rank": 4,
+   "folder": "services/tds/tds-returns/",
+   "outputs": [
+    "Challan matching and exception list",
+    "Statement input file",
+    "FVU-validated file and Form 27A",
+    "FVU error fix list",
+    "Receipt and status record",
+    "Correction file when needed"
+   ]
   },
   {
    "id": "tds-form16-16a",

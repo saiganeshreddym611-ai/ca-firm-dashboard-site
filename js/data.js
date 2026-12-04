@@ -8,7 +8,7 @@ CA.FIRM = { name: 'Mehta & Associates', tagline: 'Chartered Accountants', user: 
 /* Who provides the toolkit. Shown on the public demo where a service would run,
    so visitors know whom to ask for the firm edition. contact: a web page or a
    mailto: link chosen by the owner; leave empty to show the text only. */
-CA.PROVIDER = { name: 'the provider of this toolkit', contact: '' };
+CA.PROVIDER = { name: 'the provider of this toolkit', contact: 'mailto:saiganeshreddym611@gmail.com' };
 
 CA.STAFF = [
   { id: 'VM', name: 'Vikram M.', partner: true },
