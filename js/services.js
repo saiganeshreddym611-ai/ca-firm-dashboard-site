@@ -75,9 +75,9 @@
       body = `<div class="map-who"><span class="text-muted">Helper kit:</span> checklist, guide, paste helper</div>`;
     }
     return `
-      <div class="map-card map-${esc(s.delivery || 'none')}">
+      <div class="map-card map-${esc(s.delivery || 'none')}" data-service="${esc(s.id)}">
         <div class="map-top"><span class="text-muted sub-12">Old #${s.old_order}</span><span class="${dv.cls}">${esc(dv.label)}</span></div>
-        <div class="map-name">${esc(s.name)}</div>
+        <div class="map-name"><a href="#/services/${esc(s.id)}">${esc(s.name)}</a></div>
         ${body}
       </div>`;
   }
@@ -110,8 +110,146 @@
       <div class="text-muted table-foot"><span class="grow">"Old #" is the place in the 18 Nov 2026 plan. Providers marked "to verify" are from search results only.</span></div>`;
   }
 
+  /* ── one service: what it is, what it makes, and the run panel ──────────
+     Where the page can run a service:
+       - served by the local runner (tools/runner/runner.py) on 127.0.0.1: live;
+       - the public demo (any other web address): the form is shown, the run
+         is locked, with an honest note and whom to contact;
+       - opened from disk without the runner: how to start the runner. */
+  const LOCAL_RUNNER = location.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(location.hostname);
+  const runner = { checked: false, ok: false, form: {}, job: null };
+
+  async function api(path, body) {
+    const opt = body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {};
+    const res = await fetch(path, opt);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `Runner answered ${res.status}`);
+    return data;
+  }
+
+  async function checkRunner(id) {
+    if (!LOCAL_RUNNER || runner.form[id]) return;
+    try {
+      const h = await api('/api/health');
+      runner.ok = h.services.includes(id);
+      if (runner.ok) runner.form[id] = await api(`/api/services/${encodeURIComponent(id)}/form`);
+    } catch (e) { runner.ok = false; }
+    runner.checked = true;
+    if (location.hash.startsWith(`#/services/${id}`)) A().render();
+  }
+
+  function fieldHtml(f, values, companies, locked) {
+    const { esc } = A();
+    const v = values[f.name] ?? '';
+    const id = `rf-${f.name}`;
+    const dis = locked ? 'disabled' : '';
+    let input;
+    if (f.type === 'choice') {
+      input = `<select class="input" id="${id}" name="${esc(f.name)}" ${dis}>${f.options.map(o => `<option value="${esc(o.value)}" ${o.value === v ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`;
+    } else {
+      const list = f.type === 'company' ? `list="rf-companies"` : '';
+      const ph = f.type === 'path' ? 'placeholder="C:\\CA-clients\\…"' : f.type === 'company' ? 'placeholder="Company name as in Tally"' : '';
+      input = `<input class="input" id="${id}" name="${esc(f.name)}" type="${f.type === 'date' ? 'date' : 'text'}" value="${esc(v)}" ${list} ${ph} ${dis}>`;
+    }
+    const when = f.when ? ` data-when='${esc(JSON.stringify(f.when))}'` : '';
+    return `<div class="field run-field"${when}><label for="${id}">${esc(f.label)}</label>${input}${f.hint ? `<span class="text-muted sub-12">${esc(f.hint)}</span>` : ''}</div>`
+      + (f.type === 'company' && companies.length ? `<datalist id="rf-companies">${companies.map(c => `<option value="${esc(c)}">`).join('')}</datalist>` : '');
+  }
+
+  function runPanel(s) {
+    const { esc } = A();
+    const built = ['built', 'piloted'].includes(s.build_status) || stageOf(s).id === 'building';
+    if (!s.runner) {
+      const why = s.delivery === 'coordinate' ? `The firm coordinates this service${s.partners ? ` with ${esc(s.partners.join(', '))}` : ''}; there is nothing to run here.`
+        : s.delivery === 'by_hand' ? 'Done by hand with a helper kit (checklist, guide, paste helper). The kit is planned.'
+        : s.delivery === 'skip' ? `Done in ${esc((s.partners || []).join(', ') || "the client's own software")}.`
+        : built ? 'Runs from its own window for now; its dashboard form comes with the next update.'
+        : `Not built yet.${s.build_rank ? ` Number ${s.build_rank} in the build order.` : ''}`;
+      return `<div class="card run-card"><div class="card-title">Run</div><p class="text-muted">${why}</p></div>`;
+    }
+    const live = LOCAL_RUNNER && runner.ok;
+    const form = runner.form[s.id] || { values: {}, companies: [] };
+    const fields = s.runner.fields.map(f => fieldHtml(f, form.values || {}, form.companies || [], !live)).join('');
+    let note;
+    if (live) note = `<div class="run-note ok">${esc(form.note || 'Runner connected.')}</div>`;
+    else if (LOCAL_RUNNER && !runner.checked) note = `<div class="run-note">Connecting to the runner…</div>`;
+    else if (LOCAL_RUNNER || location.protocol === 'file:') note = `<div class="run-note warn"><strong>The runner is not open.</strong> Double-click <code>tools\\runner\\run-dashboard.bat</code> in the toolkit folder, then use the dashboard page it opens.</div>`;
+    else {
+      const p = CA.PROVIDER || {};
+      const who = p.contact ? `<a href="${esc(p.contact)}" target="_blank" rel="noopener">contact ${esc(p.name)}</a>` : `ask ${esc(p.name || 'the provider')}`;
+      note = `<div class="run-note lock"><strong>Locked in this public demo.</strong> This service is built and works in the firm edition, where a small runner on the firm's own laptop starts it next to Tally. Client data never leaves that laptop, so the runner is kept in the private toolkit and never on this site. For access to the firm edition, ${who}.</div>`;
+    }
+    const job = runner.job && runner.job.service === s.id ? runner.job : null;
+    const jobHtml = job ? `
+      <div class="run-job">
+        <div class="run-status ${esc(job.status)}">${{ running: 'Running…', done: 'Done', stopped: 'Stopped', failed: 'Failed' }[job.status] || esc(job.status)}${job.error ? `: ${esc(job.error)}` : ''}</div>
+        <pre class="run-log">${esc(job.lines.join('\n')) || '…'}</pre>
+        ${job.status === 'done' && job.folder ? `<button class="btn btn-secondary" type="button" data-act="run-open" data-job="${job.id}">Open output folder</button>` : ''}
+      </div>` : '';
+    return `
+      <form class="card run-card" id="run-form" data-id="${esc(s.id)}" novalidate>
+        <div class="card-title">Run</div>
+        ${note}
+        <div class="run-fields">${fields}</div>
+        <div class="err" role="alert" id="run-err"></div>
+        <div class="run-actions"><button class="btn btn-primary" type="submit" ${live && !(job && job.status === 'running') ? '' : 'disabled'}>${live ? 'Run' : 'Run (locked)'}</button></div>
+        ${jobHtml}
+      </form>`;
+  }
+
+  function renderService(id) {
+    const { esc } = A();
+    const s = services().find(x => x.id === id);
+    if (!s) return `<div class="empty text-muted">No service "${esc(id)}". <a href="#/services">All services</a></div>`;
+    checkRunner(id);
+    setTimeout(() => { const f = document.getElementById('run-form'); if (f) showWhen(f); }); // also on the first render
+    const st = stageOf(s);
+    const dv = DELIVERY[s.delivery];
+    const facts = [
+      ['Area', CATEGORY[s.category] || s.category], ['How often', FREQUENCY[s.frequency] || s.frequency],
+      ['Automation', s.ca_only ? 'CA only (needs a CA signature)' : AUTOMATION[s.automation?.level] || ''],
+      ['Portal', s.portal || '—'], ['November plan', s.old_order ? `#${s.old_order}` : '—'],
+      ['Build order now', s.build_rank ? `#${s.build_rank}` : '—'],
+    ];
+    const steps = s.steps ? Object.entries(s.steps).map(([k, v]) => `<tr><td class="text-muted">${esc(k)}</td><td>${esc(v)}</td></tr>`).join('') : '';
+    return `
+      <a class="back-link" href="#/services">← All services</a>
+      <div class="page-head">
+        <div class="grow"><div class="card-kicker">${esc(s.id)}</div><h1>${esc(s.name)}</h1></div>
+        ${dv ? `<span class="${dv.cls}">${esc(dv.label)}</span>` : ''}<span class="${st.cls}">${esc(st.label)}</span>
+      </div>
+      <div class="svc-grid">
+        <div class="svc-main">
+          ${runPanel(s)}
+          ${s.outputs ? `<div class="card"><div class="card-title">What you get</div><ul class="svc-list">${s.outputs.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>` : ''}
+          ${steps ? `<div class="card"><div class="card-title">How it works</div><table class="table"><tbody>${steps}</tbody></table></div>` : ''}
+        </div>
+        <aside class="card svc-facts">${facts.map(([k, v]) => `<div class="fact"><span class="text-muted sub-12">${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}
+          ${s.partners ? `<div class="fact"><span class="text-muted sub-12">${s.delivery === 'skip' ? 'Done in' : 'Coordinate with'}</span><span>${esc(s.partners.join(', '))}</span></div>` : ''}
+          ${s.folder ? `<div class="fact"><span class="text-muted sub-12">Code</span><code>${esc(s.folder)}</code></div>` : ''}
+        </aside>
+      </div>`;
+  }
+
+  function showWhen(form) {
+    const val = n => (form.elements[n] ? form.elements[n].value : '');
+    form.querySelectorAll('[data-when]').forEach(el => {
+      const rule = JSON.parse(el.dataset.when);
+      el.hidden = !Object.entries(rule).every(([k, vals]) => vals.includes(val(k)));
+    });
+  }
+
+  async function pollJob(n) {
+    try {
+      runner.job = await api(`/api/jobs/${n}`);
+    } catch (e) { runner.job = { id: n, service: runner.job?.service, status: 'failed', lines: [], error: e.message }; }
+    A().render();
+    if (runner.job.status === 'running') setTimeout(() => pollJob(n), 800);
+  }
+
   function render(mode) {
     if (mode === 'map') return renderMap();
+    if (mode) return renderService(mode);
     const { esc, plural } = A();
     const all = services();
     if (!all.length) return `<div class="empty text-muted">No catalogue data. Run <code>node scripts/build-app-data.mjs</code>.</div>`;
@@ -130,8 +268,8 @@
       const auto = s.automation ? AUTOMATION[s.automation.level] || s.automation.level : '';
       const dv = DELIVERY[s.delivery];
       return `
-        <tr>
-          <td class="c-first"><div class="client-name">${esc(s.name)}</div><div class="text-muted sub-12">${esc(s.id)}</div></td>
+        <tr class="client-row" data-service="${esc(s.id)}" tabindex="0">
+          <td class="c-first"><div class="client-name"><a href="#/services/${esc(s.id)}">${esc(s.name)}</a></div><div class="text-muted sub-12">${esc(s.id)}</div></td>
           <td>${esc(CATEGORY[s.category] || s.category)}</td>
           <td>${esc(FREQUENCY[s.frequency] || s.frequency)}</td>
           <td>${dv ? `<span class="${dv.cls}">${esc(dv.label)}</span>` : '<span class="text-muted sub-12">Not decided</span>'}</td>
@@ -171,10 +309,36 @@
   }
 
   CA.views = CA.views || {};
-  CA.views.services = { title: mode => (mode === 'map' ? 'Build map' : 'Services'), render };
+  CA.views.services = {
+    title: mode => (mode === 'map' ? 'Build map' : mode ? (services().find(s => s.id === mode) || {}).name || 'Service' : 'Services'),
+    render,
+  };
 
   document.addEventListener('DOMContentLoaded', () => {
     const view = document.getElementById('view');
+    // after each render: show or hide fields that depend on another field
+    new MutationObserver(() => { const f = document.getElementById('run-form'); if (f) showWhen(f); }).observe(view, { childList: true });
+    view.addEventListener('change', e => { const f = e.target.closest('#run-form'); if (f) showWhen(f); });
+    view.addEventListener('submit', async e => {
+      const f = e.target.closest('#run-form');
+      if (!f) return;
+      e.preventDefault();
+      const values = Object.fromEntries(new FormData(f));
+      const err = document.getElementById('run-err');
+      try {
+        const { job } = await api(`/api/services/${encodeURIComponent(f.dataset.id)}/run`, { values });
+        runner.job = { id: job, service: f.dataset.id, status: 'running', lines: [] };
+        runner.form[f.dataset.id].values = values;
+        A().render();
+        pollJob(job);
+      } catch (x) { err.textContent = x.message; }
+    });
+    view.addEventListener('click', e => {
+      const open = e.target.closest('[data-act="run-open"]');
+      if (open) { api(`/api/jobs/${open.dataset.job}/open-folder`, {}).catch(x => A().toast(x.message)); return; }
+      const row = e.target.closest('[data-service]');
+      if (row && !e.target.closest('a, button, input, select')) location.hash = `#/services/${row.dataset.service}`;
+    });
     view.addEventListener('input', e => { if (e.target.id === 's-search') { ui.q = e.target.value; A().render(); } });
     view.addEventListener('change', e => {
       if (e.target.id === 's-cat') ui.cat = e.target.value;

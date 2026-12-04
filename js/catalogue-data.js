@@ -437,7 +437,18 @@ CA.CATALOGUE = {
    "partners": [
     "Razorpay Rize (in its incorporation pack)",
     "eMudhra (to verify)"
-   ]
+   ],
+   "folder": "services/registration/reg-dsc/",
+   "outputs": [],
+   "steps": {
+    "trigger": "TODO after walkthrough",
+    "request_documents": "Send client_checklist from the mail template; follow up on day 3 and day 7 (draft, confirm after walkthrough 01)",
+    "intake": "TODO",
+    "verify": "TODO: checks from PRD section 6",
+    "prepare": "TODO: template in portal field order from the recorded field map",
+    "fill": "TODO: paste helper or assisted fill",
+    "record": "TODO"
+   }
   },
   {
    "id": "reg-pan-tan",
@@ -794,6 +805,13 @@ CA.CATALOGUE = {
     "Razorpay Rize",
     "IndiaFilings (to verify)",
     "Vakilsearch (to verify)"
+   ],
+   "folder": "services/registration/reg-company-spice/",
+   "outputs": [
+    "Certificate of incorporation (CIN)",
+    "Company PAN and TAN letters",
+    "DINs for new directors",
+    "SRN and payment challans"
    ]
   },
   {
@@ -955,7 +973,90 @@ CA.CATALOGUE = {
    "build_status": "built",
    "delivery": "build",
    "old_order": 1,
-   "build_rank": 1
+   "build_rank": 1,
+   "folder": "services/accounting/acc-sales-customer-analysis/",
+   "outputs": [
+    "Sales analysis workbook (xlsx)",
+    "CSV extracts",
+    "anomalies.jsonl"
+   ],
+   "steps": {
+    "trigger": "Month end, after the partner confirms the books are final in Tally",
+    "intake": "Tally XML server (connector: tally)",
+    "verify": "Totals and ledger mapping checks; problems go to anomalies.jsonl",
+    "prepare": "build_report.py writes the sales and top-customer workbook in the firm's existing layout",
+    "fill": "Not applicable (internal report)",
+    "record": "Workbook saved to the client's output folder"
+   },
+   "runner": {
+    "fields": [
+     {
+      "name": "client",
+      "label": "Client folder",
+      "type": "path"
+     },
+     {
+      "name": "sales",
+      "label": "'Sales Analysis' folder",
+      "type": "path",
+      "hint": "Usually the client folder plus \\Sales Analysis"
+     },
+     {
+      "name": "date",
+      "label": "Report month end",
+      "type": "date"
+     },
+     {
+      "name": "this_co",
+      "label": "Tally company (this year)",
+      "type": "company"
+     },
+     {
+      "name": "mode",
+      "label": "Last year comes from",
+      "type": "choice",
+      "options": [
+       {
+        "value": "none",
+        "label": "Leave last year empty"
+       },
+       {
+        "value": "tally",
+        "label": "Last year's company, open in Tally"
+       },
+       {
+        "value": "workbook",
+        "label": "Old workbook (the original Customer Analysis file)"
+       },
+       {
+        "value": "report",
+        "label": "Last report made by this tool"
+       }
+      ]
+     },
+     {
+      "name": "last_co",
+      "label": "Last year's Tally company",
+      "type": "company",
+      "when": {
+       "mode": [
+        "tally"
+       ]
+      }
+     },
+     {
+      "name": "book",
+      "label": "Last year's workbook",
+      "type": "path",
+      "when": {
+       "mode": [
+        "workbook",
+        "report"
+       ]
+      }
+     }
+    ]
+   }
   },
   {
    "id": "acc-mis-pack",

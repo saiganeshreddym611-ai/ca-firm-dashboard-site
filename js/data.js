@@ -5,6 +5,11 @@ window.CA = window.CA || {};
 
 CA.FIRM = { name: 'Mehta & Associates', tagline: 'Chartered Accountants', user: { first: 'Vikram', initials: 'VM' } };
 
+/* Who provides the toolkit. Shown on the public demo where a service would run,
+   so visitors know whom to ask for the firm edition. contact: a web page or a
+   mailto: link chosen by the owner; leave empty to show the text only. */
+CA.PROVIDER = { name: 'the provider of this toolkit', contact: '' };
+
 CA.STAFF = [
   { id: 'VM', name: 'Vikram M.', partner: true },
   { id: 'RK', name: 'Rohit K.' },
