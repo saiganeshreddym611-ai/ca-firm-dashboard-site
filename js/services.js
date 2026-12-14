@@ -160,12 +160,14 @@
     const { esc } = A();
     const built = ['built', 'piloted'].includes(s.build_status) || stageOf(s).id === 'building';
     if (!s.runner) {
-      const why = s.delivery === 'coordinate' ? `The firm coordinates this service${s.partners ? ` with ${esc(s.partners.join(', '))}` : ''}; there is nothing to run here.`
-        : s.delivery === 'by_hand' ? 'Done by hand with a helper kit (checklist, guide, paste helper). The kit is planned.'
+      const why = s.delivery === 'coordinate' ? `The firm coordinates this service${s.partners ? ` with ${esc(s.partners.join(', '))}` : ''}: collect the documents with the checklist below, record the client's consent, then hand them over and track it under Handoffs.`
+        : s.delivery === 'by_hand' ? 'Done by hand with a helper kit: the checklist below, the walkthrough guide and the paste helper (<code>tools/paste-helper/</code>).'
         : s.delivery === 'skip' ? `Done in ${esc((s.partners || []).join(', ') || "the client's own software")}.`
         : built ? 'Runs from its own window for now; its dashboard form comes with the next update.'
         : `Not built yet.${s.build_rank ? ` Number ${s.build_rank} in the build order.` : ''}`;
-      return `<div class="card run-card"><div class="card-title">Run</div><p class="text-muted">${why}</p></div>`;
+      const start = CA.views.handoffs && ['coordinate', 'by_hand'].includes(s.delivery)
+        ? `<button class="btn btn-primary" type="button" data-ho="new" data-svc="${esc(s.id)}">Start a handoff</button>` : '';
+      return `<div class="card run-card"><div class="card-title">Run</div><p class="text-muted">${why}</p>${start}</div>`;
     }
     const live = LOCAL_RUNNER && runner.ok;
     const form = runner.form[s.id] || { values: {}, companies: [] };
@@ -221,6 +223,7 @@
       <div class="svc-grid">
         <div class="svc-main">
           ${runPanel(s)}
+          ${s.checklist ? `<div class="card"><div class="card-title">What to collect <span class="text-muted sub-12">from the recipe; full kit in <code>${esc(s.kit)}</code></span></div><ul class="kit-list">${s.checklist.map(c => `<li>${esc(c.item)}${c.variant ? ` <span class="text-muted sub-12">(only for ${esc(c.variant)})</span>` : ''}</li>`).join('')}</ul></div>` : ''}
           ${s.outputs ? `<div class="card"><div class="card-title">What you get</div><ul class="svc-list">${s.outputs.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>` : ''}
           ${steps ? `<div class="card"><div class="card-title">How it works</div><table class="table"><tbody>${steps}</tbody></table></div>` : ''}
         </div>

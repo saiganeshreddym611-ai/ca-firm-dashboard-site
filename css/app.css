@@ -415,3 +415,12 @@ a.btn { text-decoration: none; }
   body { background: #fff; }
   .page { padding: 0; }
 }
+
+/* Handoffs (js/handoffs.js) */
+.ho-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--color-divider); font-size: 14px; }
+.ho-item:last-child { border-bottom: 0; }
+.ho-item input { margin-top: 3px; }
+.ho-item .sub-12 { display: block; }
+.ho-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.kit-list { margin: 0; padding-left: 18px; font-size: 13.5px; }
+.kit-list li { margin: 4px 0; }

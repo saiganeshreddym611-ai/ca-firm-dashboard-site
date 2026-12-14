@@ -37,7 +37,71 @@ CA.CATALOGUE = {
     "Application data sheet",
     "Despatch checklist (physical mode)",
     "Acknowledgement, receipt and e-PAN record"
-   ]
+   ],
+   "checklist": [
+    {
+     "id": "pan-search",
+     "item": "Whether the applicant already has a PAN, and the number if so",
+     "from": "client",
+     "stage": "triage"
+    },
+    {
+     "id": "aadhaar",
+     "item": "Aadhaar of the applicant, stored masked, with the name exactly as on Aadhaar. Protean's Form 93 page says Aadhaar must be quoted; exemptions are to confirm",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "poi",
+     "item": "Proof of identity from the Form 93 list",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "poa",
+     "item": "Proof of address from the Form 93 list",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "dob-proof",
+     "item": "Proof of date of birth from the Form 93 list; Aadhaar is not accepted for it. A person born on or after 1 October 2023 must give a birth certificate",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "applicant-data",
+     "item": "Name in parts, parents' names, the parent name to print on the card, addresses, mobile, email, source of income, and the representative's details where one applies",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "photo-signature",
+     "item": "Photograph and signature or thumb impression, as the chosen mode needs them",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "ao-code",
+     "item": "Area code, AO type, range code and AO number of the Assessing Officer",
+     "from": "firm",
+     "stage": "prepare"
+    },
+    {
+     "id": "change-proof",
+     "item": "For a change: proof of the existing PAN and proof of each change asked",
+     "from": "client",
+     "stage": "collect",
+     "variant": "change"
+    },
+    {
+     "id": "approval",
+     "item": "Applicant's approval of the filled data before submission",
+     "from": "client",
+     "stage": "submit"
+    }
+   ],
+   "kit": "docs/helper-kits/it-pan-individual.md"
   },
   {
    "id": "it-itr-salaried",
@@ -456,7 +520,58 @@ CA.CATALOGUE = {
     "prepare": "TODO: template in portal field order from the recorded field map",
     "fill": "TODO: paste helper or assisted fill",
     "record": "TODO"
-   }
+   },
+   "checklist": [
+    {
+     "id": "pan",
+     "item": "PAN of the applicant",
+     "from": "client"
+    },
+    {
+     "id": "aadhaar",
+     "item": "Aadhaar of the applicant (stored masked, last 4 digits only)",
+     "from": "client"
+    },
+    {
+     "id": "photo",
+     "item": "Passport-size photo",
+     "from": "client"
+    },
+    {
+     "id": "contact",
+     "item": "Applicant's own mobile number and email (OTPs and the video link go here)",
+     "from": "client"
+    },
+    {
+     "id": "address",
+     "item": "Residential address",
+     "from": "client"
+    },
+    {
+     "id": "existing-dsc",
+     "item": "Any DSC the applicant already holds",
+     "from": "firm records"
+    },
+    {
+     "id": "org-pan",
+     "item": "Organisation PAN",
+     "from": "client",
+     "variant": "organisation"
+    },
+    {
+     "id": "org-gstin",
+     "item": "Organisation GSTIN, if registered",
+     "from": "client",
+     "variant": "organisation"
+    },
+    {
+     "id": "authorisation",
+     "item": "Authorisation letter from the organisation for the applicant",
+     "from": "client",
+     "variant": "organisation"
+    }
+   ],
+   "kit": "docs/helper-kits/reg-dsc.md"
   },
   {
    "id": "reg-pan-tan",
@@ -495,7 +610,82 @@ CA.CATALOGUE = {
     "Application data sheet",
     "Despatch checklist (physical mode)",
     "Acknowledgement, receipt and allotment record"
-   ]
+   ],
+   "checklist": [
+    {
+     "id": "existing-numbers",
+     "item": "Whether the entity already has a PAN or a TAN, and the numbers if so",
+     "from": "client",
+     "stage": "triage"
+    },
+    {
+     "id": "entity-type",
+     "item": "Constitution of the entity and its date of incorporation, deed or formation",
+     "from": "client",
+     "stage": "triage"
+    },
+    {
+     "id": "entity-proof",
+     "item": "For a PAN: the proof for the category in the Form 94 documents list. Company: certificate of registration or CIN. LLP: certificate of registration or LLPIN. Trust: trust deed or Charity Commissioner certificate. Association or body: agreement, registrar certificate or government document. Local authority or artificial juridical person: government document. Firm: to confirm",
+     "from": "client",
+     "stage": "collect",
+     "variant": "new-pan"
+    },
+    {
+     "id": "huf-affidavit",
+     "item": "Hindu undivided family only: the karta's attested affidavit naming all coparceners, and the karta's proofs",
+     "from": "client",
+     "stage": "collect",
+     "variant": "new-pan"
+    },
+    {
+     "id": "tan-proofs",
+     "item": "For a TAN (not government): proof of identity, proof of address, and proof of date of birth or incorporation. The accepted documents are to confirm",
+     "from": "client",
+     "stage": "collect",
+     "variant": "new-tan"
+    },
+    {
+     "id": "registration-number",
+     "item": "CIN for a company, registration number for an LLP",
+     "from": "client",
+     "stage": "collect",
+     "variant": "new-tan"
+    },
+    {
+     "id": "responsible-person",
+     "item": "Name, designation, PAN and contact number of the person responsible for deducting or collecting tax",
+     "from": "client",
+     "stage": "collect",
+     "variant": "new-tan"
+    },
+    {
+     "id": "applicant-data",
+     "item": "Entity name in full, office and communication address, email, phone, source of income and any representative",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "ao-code",
+     "item": "Area code, AO type, range code and AO number: the TDS officer's for a TAN, the assessing officer's for a PAN",
+     "from": "firm",
+     "stage": "prepare"
+    },
+    {
+     "id": "change-proof",
+     "item": "For a change: proof of the existing PAN or TAN, and proof of each change asked",
+     "from": "client",
+     "stage": "collect",
+     "variant": "change-pan, change-tan"
+    },
+    {
+     "id": "approval",
+     "item": "Signatory's approval of the filled data before submission",
+     "from": "client",
+     "stage": "submit"
+    }
+   ],
+   "kit": "docs/helper-kits/reg-pan-tan.md"
   },
   {
    "id": "reg-gst",
@@ -539,7 +729,64 @@ CA.CATALOGUE = {
     "GSTIN",
     "Registration certificate (REG-06)",
     "ARN and application copy"
-   ]
+   ],
+   "checklist": [
+    {
+     "id": "pan",
+     "item": "Business PAN (for a proprietor, the proprietor's own PAN)",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "promoters-kyc",
+     "item": "PAN, Aadhaar, photo, mobile and email of each promoter, partner or director, and of the authorised signatory",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "constitution",
+     "item": "Proof of constitution: partnership deed, certificate of incorporation or LLP agreement (none for a proprietor)",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "premises",
+     "item": "Proof of the principal place of business: electricity bill or property tax receipt (owned), rent agreement and landlord's bill (rented), or consent letter (shared)",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "bank",
+     "item": "Bank proof: first page of the passbook, a cancelled cheque or a statement",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "authorisation",
+     "item": "Authorisation letter or board resolution for the authorised signatory",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "activity",
+     "item": "Main goods or services and their HSN or SAC codes (up to the number the portal allows)",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "state-choice",
+     "item": "State or union territory of registration, and any additional places of business",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "type-choice",
+     "item": "Registration type: regular, composition, voluntary, casual, e-commerce operator or other",
+     "from": "firm",
+     "stage": "collect"
+    }
+   ],
+   "kit": "docs/helper-kits/reg-gst.md"
   },
   {
    "id": "reg-udyam",
@@ -834,7 +1081,83 @@ CA.CATALOGUE = {
     "Company PAN and TAN letters",
     "DINs for new directors",
     "SRN and payment challans"
-   ]
+   ],
+   "checklist": [
+    {
+     "id": "pan",
+     "item": "PAN of each director and subscriber",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "aadhaar",
+     "item": "Aadhaar of each director and subscriber (stored masked, last 4 digits only)",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "photo",
+     "item": "Passport-size photo of each director and subscriber",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "address-proof",
+     "item": "Personal address proof (bank statement or utility bill under 2 months old)",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "contact",
+     "item": "Own mobile number and email for each director (not shared with anyone else)",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "personal-details",
+     "item": "Father's name, date of birth, occupation, education, nationality, residence",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "office-bill",
+     "item": "Registered office utility bill under 2 months old",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "office-noc",
+     "item": "NOC from the property owner, and rent agreement if rented",
+     "from": "client",
+     "stage": "drafting"
+    },
+    {
+     "id": "names",
+     "item": "Two proposed names in order of preference, each with its meaning",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "activity",
+     "item": "Main business activity in one sentence",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "capital",
+     "item": "Authorised capital and each subscriber's shares",
+     "from": "client",
+     "stage": "collect"
+    },
+    {
+     "id": "nominee",
+     "item": "OPC only: nominee's PAN, Aadhaar, address proof, photo, signed consent (INC-3)",
+     "from": "client",
+     "stage": "drafting",
+     "variant": "opc"
+    }
+   ],
+   "kit": "docs/helper-kits/reg-company-spice.md"
   },
   {
    "id": "reg-trademark",
